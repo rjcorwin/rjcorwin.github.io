@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>From one Claude Code session to a team of agents — RJ CORWIN</title>
+  <meta name="description" content="I went from spending an hour a night on one SeaCat feature to playtesting a whole beta built by a team of AI agents. Here’s what changed along the way.">
+  <link rel="canonical" href="https://rjcorwin.github.io/blog/from-one-claude-code-session-to-a-team-of-agents.html">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+  <nav class="site-nav">
+    <a href="/" class="nav-logo">RJ CORWIN</a>
+    <ul class="nav-links">
+      <li><a href="/blog/">BLOG</a></li>
+      <li><a href="https://github.com/rjcorwin" target="_blank" rel="noopener">GITHUB</a></li>
+      <li><a href="https://twitch.tv/HackingWithRJ" target="_blank" rel="noopener">TWITCH</a></li>
+      <li><a href="https://youtube.com/@HackingWithRJ" target="_blank" rel="noopener">YOUTUBE</a></li>
+    </ul>
+  </nav>
+
+  <div class="post-hero">
+    <div class="post-meta">
+      <span class="post-date">2026-11-30</span>
+      <div class="post-tags">
+        <span class="tag">AI</span>
+        <span class="tag">AGENTS</span>
+        <span class="tag">GAMEDEV</span>
+        <span class="tag">SEACAT</span>
+      </div>
+    </div>
+    <h1>From one Claude Code session to a team of agents</h1>
+  </div>
+
+  <div class="post-divider"></div>
+
+  <article class="post-body">
+    <p><em>Lightly edited transcript of the SeaCat Hello World video.</em></p>
+    <iframe title="SeaCat Hello World on YouTube" src="https://www.youtube-nocookie.com/embed/9pgdE5s-JX4" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="display:block;width:100%;height:auto;aspect-ratio:16/9;border:0;margin-bottom:16px"></iframe>
+    <p><a href="https://youtu.be/9pgdE5s-JX4">Watch on YouTube</a></p>
+    <nav aria-label="Chapters"><ul>
+    <li><a href="#from-livestreaming-to-playtesting">From livestreaming to playtesting</a></li>
+    <li><a href="#one-hour-a-night-with-claude">One hour a night with Claude</a></li>
+    <li><a href="#cook-tell-me-when-it-s-actually-done">Cook: tell me when it&#x27;s actually done</a></li>
+    <li><a href="#fable-5-build-the-campaign-then-play-it">Fable 5: build the campaign, then play it</a></li>
+    <li><a href="#a-mac-mini-tmux-and-a-way-to-check-in">A Mac mini, tmux, and a way to check in</a></li>
+    <li><a href="#opus-5-5-and-a-few-dusty-computers">Opus 5.5 and a few dusty computers</a></li>
+    <li><a href="#catbox-could-they-just-use-slack">Catbox: could they just use Slack?</a></li>
+    <li><a href="#talking-to-the-pod">Talking to the Pod</a></li>
+    <li><a href="#the-game-works-is-it-fun">The game works. Is it fun?</a></li>
+    <li><a href="#what-i-m-doing-next">What I&#x27;m doing next</a></li>
+    </ul></nav>
+    <h2 id="from-livestreaming-to-playtesting">From livestreaming to playtesting</h2>
+    <p><a href="https://youtu.be/9pgdE5s-JX4?t=0">Watch from 0:00</a></p>
+    <p>Good evening, Internet. It&#x27;s been a while. I&#x27;ve been up to something. I know a lot of us have probably been up to something.</p>
+    <p>I started this livestream because I wanted to code. Then I started vibe coding because it was hilarious. If you&#x27;ve seen any of those early streams, I was building <em>Mystery Science Theater 3000</em>, except instead of robots watching a movie and making fun of it, they&#x27;re watching me play video games and making fun of me.</p>
+    <p>It was a cool experience because I could see the progression from that one prompt. I tried it on stream with an early version of Claude Code, maybe the second time I&#x27;d ever used it. It couldn&#x27;t build it out of the box. It still needed a lot of hand-holding. Then I remember distinctly when GPT-5 came out. I used Cursor to do the same thing, and it one-shotted it. Out of the box, it worked.</p>
+    <p>That changed the nature of programming on a livestream. It was a lot of sitting there and watching me wait. Do you want to sit there and watch me wait? I don&#x27;t. So I started working on side projects instead of streaming.</p>
+    <p>That&#x27;s what I want to share today. I&#x27;ve been working on a game, but we&#x27;re not going to see much of the game. What we&#x27;re going to talk about is the progression of the past year, because my god, it has changed. I went from spending an hour a night trying to eke out a single feature to having an army of agents across multiple computers working 24/7. I&#x27;m landing like eight PRs a day and spending an hour at night playtesting the game and having fun.</p>
+    <p>There were a lot of things along the way. I want to break it down by the model releases, what they unlocked, what new problems came with those unlocks, and how I solved them. Now I&#x27;m spending a lot of my time talking to a Jarvis-like AI and playtesting. I&#x27;ve started recording that. It&#x27;s going to be a new format, more like a vlog. Oftentimes I&#x27;ll be out on a walk. I hope you come along.</p>
+    <h2 id="one-hour-a-night-with-claude">One hour a night with Claude</h2>
+    <p><a href="https://youtu.be/9pgdE5s-JX4?t=223">Watch from 3:43</a></p>
+    <p>It was around October or November last year that I realized these things were good enough to teach me things. I could build something I&#x27;d never done before. I&#x27;d built small games before, but never a fully fledged game. I happened to have something I wanted to see built so badly.</p>
+    <p>Imagine <em>Sea of Thieves</em>, but it came out on the Super Nintendo. It&#x27;s multiplayer, except you and your friends are cats. You&#x27;re sailing around, going fishing, shooting yourself out of cannons, fighting skellies, all the good stuff. And then eventually aliens, as you&#x27;ll see.</p>
+    <p>It was a really nice time. I&#x27;d put my son to bed, then at eight o&#x27;clock I&#x27;d sit down, turn the lights down, make some tea, and light a candle. There was this specific lo-fi nighttime music channel I was loving. It would be me and Claude in a single session, working through one piece at a time. Every few nights I&#x27;d have a new piece of functionality. Oh, now the boat mechanics work. Oh, now shooting yourself out of a cannon works. I was building it out pretty steadily, and it was wonderful.</p>
+    <p>This was before Matt Shumer&#x27;s <em>Something Big Is Happening</em> essay went viral. It felt like I knew something the rest of the world didn&#x27;t yet know, and I was enjoying myself with it.</p>
+    <h2 id="cook-tell-me-when-it-s-actually-done">Cook: tell me when it&#x27;s actually done</h2>
+    <p><a href="https://youtu.be/9pgdE5s-JX4?t=360">Watch from 6:00</a></p>
+    <p>Eventually I realized there was a problem with how these things were set up. Once I had the basic game engine down, I&#x27;d ask Claude to go build a feature. It would say, &quot;I&#x27;m done.&quot; And I&#x27;d be like, &quot;You literally aren&#x27;t. You&#x27;re halfway done. You literally put a TODO in there to do the rest of it, and you&#x27;re telling me you&#x27;re done.&quot;</p>
+    <p>That was the aha moment. These were still chatbots we&#x27;d shoved into a coding harness. They were trained to end a turn in a conversation, which is a lot different from finishing a feature. I got tired of having to ask again. I just wanted it to tell me when it was actually done.</p>
+    <p>So I made a little tool called Cook. It ended up blowing up on Hacker News, which was hilarious and fun. I got a bunch of open source contributions and met a bunch of people. The point of it was that from the command line you could put Claude in a loop. It would review its own work and keep going until the feature was done and another Claude session had verified it.</p>
+    <p>Now I could spend my hour setting up the next thing in Cook, leave my laptop open and glowing on the counter, and go to bed. It might finish two or three hours later, and the next day I&#x27;d have a finished feature. That was an improvement. I was enjoying myself, crafting the game feature by feature.</p>
+    <h2 id="fable-5-build-the-campaign-then-play-it">Fable 5: build the campaign, then play it</h2>
+    <p><a href="https://youtu.be/9pgdE5s-JX4?t=550">Watch from 9:10</a></p>
+    <p>Then a big unlock happened. There had been rumors about how powerful Mythos was for months by the time Fable 5 came out. I&#x27;d been working on a long description of a campaign. It started in a suburb that didn&#x27;t exist yet, with a cutscene of an alien coming out of the sky and skeletons bombarding the neighborhood. You&#x27;d hold control points in the suburb, move on to an island for a boss fight, then go into the sky for some platforming, and so on.</p>
+    <p>I <a href="the-good-the-bad-and-the-ugly-claude-fable-5.html">gave Opus 4.5 and Fable 5 the same prompt</a> and let them go. With a twist: I also told them to review each other&#x27;s work. Not just look at the code. Actually play the game the other one built.</p>
+    <p>The next day I came back to my computer, and Opus hadn&#x27;t finished the campaign. When I looked at what it actually did to review Fable&#x27;s campaign, it had read a little bit of documentation and given it a passing grade. It didn&#x27;t even play the game.</p>
+    <p>Fable, on the other hand, used the PixelLab tools I&#x27;d given it and built out a suburb. Streets, pedestrians, cars driving through it, cutscenes, bosses, pretty much the whole thing. It wasn&#x27;t perfect. The cars drove sideways through the neighborhood. But at least there was a neighborhood to drive through.</p>
+    <p>Fable gave Opus&#x27;s campaign a failing grade, but it did point out that Opus&#x27;s cutscene timing was better than its own. That was cool to see.</p>
+    <p>In hindsight, Fable unlocked two things for me. The first was that I could ask it to go do something, and it would go and do it. It felt like a coding model in a coding harness. If I was using Fable, I didn&#x27;t need Cook anymore just to get it to work until it was done.</p>
+    <p>The second took me longer to learn: it could work in teams. With the earlier models, you had to build a lot of workflow and guardrails around that. Now an orchestrator could send three agents off to build three features in parallel, integrate them, and keep going. You could make earlier models do that with a lot of effort. This was the first one that was smart enough to organize the work itself.</p>
+    <h2 id="a-mac-mini-tmux-and-a-way-to-check-in">A Mac mini, tmux, and a way to check in</h2>
+    <p><a href="https://youtu.be/9pgdE5s-JX4?t=825">Watch from 13:45</a></p>
+    <p>With new unlocks come new problems. I&#x27;d wake up the next morning and the thing was still going. And I needed my laptop. So I moved development to a dedicated Mac mini that I&#x27;d used for streaming and that was just sitting there languishing. I set up a Lima VM so it could run around the clock without mucking around in my personal computer.</p>
+    <p>Fable gave me the chance to get two or three features a night instead of one, if I could get the work going in parallel. I started having it use tmux so there was one session for the orchestrator and other sessions running more Fable agents. It was starting to sink in how much more work I could get done that way.</p>
+    <p>Then they&#x27;d hit a blocker in the middle of the day. Something would go wrong, or they&#x27;d have a question, and I wasn&#x27;t always at the Mac mini. I used ngrok to set up an SSH tunnel so I could connect from my Android phone, join the coordinator&#x27;s tmux session, and unblock it. That solved the problem of sitting down at eight to find they&#x27;d done nothing for 12 hours because they had a question for me.</p>
+    <p>But using tmux on a phone, especially with Claude Code&#x27;s terminal UI at the time, was a horrible experience. Trying to scroll was a nightmare. This was before the remote session stuff. I just wanted a mobile app.</p>
+    <p>There was something called Buzz that was becoming popular at the time. It was kind of like having your own hosted Slack, and it had a mobile app. I connected the sessions I&#x27;d been running in tmux to a Buzz server on Google Cloud. Now the agents had their own little Slack, I could check in from my phone, and they could ping me and I&#x27;d get a notification.</p>
+    <h2 id="opus-5-5-and-a-few-dusty-computers">Opus 5.5 and a few dusty computers</h2>
+    <p><a href="https://youtu.be/9pgdE5s-JX4?t=1080">Watch from 18:00</a></p>
+    <p>Then, dun dun dun, another model drops and more capabilities are unlocked. With Fable, the main thing I was running up against was usage limits. They were generous, but over time they got less generous. I was getting two or three changes a day and running out toward the end of the month.</p>
+    <p>Opus 5.5 came out and promised Fable-level performance. It was benchmarking better than Fable at about half the cost. Suddenly my subscription could go a lot further. On the weekly reset, I could keep it running nonstop from Saturday at noon until about Wednesday.</p>
+    <p>That led to a new problem. I started asking it to do more work in parallel, and very quickly it became clear that the Mac mini wasn&#x27;t up to it. Claude Code crashed multiple times because it ran out of memory. The agents each needed a sandbox, and they were all running in containers in a single VM on a Mac mini. About four workers was the limit. Five or six wasn&#x27;t sustainable.</p>
+    <p>That&#x27;s when it clicked. Oh my gosh, this Buzz server I set up so I could have a mobile app? I can connect other computers to it. As far as the agents are concerned, they don&#x27;t care if they&#x27;re running on the Mac mini, on an old dusty laptop, or on one of the NVIDIA Nanos I&#x27;d bought for local experiments I never got around to.</p>
+    <p>So now I&#x27;ve got a bunch of old laptops and a bunch of Nanos. I got the Pod, as I&#x27;m calling it, up to 10 or 11 workers. At that point I was doing seven or eight changes a night.</p>
+    <h2 id="catbox-could-they-just-use-slack">Catbox: could they just use Slack?</h2>
+    <p><a href="https://youtu.be/9pgdE5s-JX4?t=1270">Watch from 21:10</a></p>
+    <p>I kept running into bugs in the Buzz app and wishing I could just use Slack. And then it occurred to me: maybe these models are good enough to just use Slack. Buzz had parts of its protocol to help agents know whether they were being talked to or expected to answer. I thought, maybe they can join Slack and figure that out for themselves.</p>
+    <p>I needed something to glue the agents to Slack, so of course I made my own project, called Catbox. It&#x27;s a similar architecture to Buzz. These coding agents speak ACP, which lets you run them headlessly. Catbox wraps that and connects the agents to apps in Slack.</p>
+    <p>I also added a decision layer using JEV to cut down on noise. When a message comes in, it can decide whether to wake an agent up or pass it the message during its current turn. I don&#x27;t even know if that part is necessary. They&#x27;re pretty good at handling the noise.</p>
+    <p>Now I&#x27;m doing seven or eight changes a night, and I&#x27;ve got a great mobile app. Then another thing drops. This time it wasn&#x27;t a model. It was ChatGPT dots.</p>
+    <h2 id="talking-to-the-pod">Talking to the Pod</h2>
+    <p><a href="https://youtu.be/9pgdE5s-JX4?t=1410">Watch from 23:30</a></p>
+    <p>You might be thinking there are already other tools for talking to agents. Those are cool, and I already had something on my phone connected to the Pod. But ChatGPT dots put two things together: a full agent in voice mode and a connection to Slack.</p>
+    <p>Now I can talk to the Pod instead of typing. I can do sprint planning, figuring out the next batch of changes, while I&#x27;m out on a walk, driving home after dropping my son off at school, or lying in bed. When I finally sit down for that hour at night, I can focus on the thing I can&#x27;t do otherwise: playing the game.</p>
+    <h2 id="the-game-works-is-it-fun">The game works. Is it fun?</h2>
+    <p><a href="https://youtu.be/9pgdE5s-JX4?t=1524">Watch from 25:24</a></p>
+    <p>Now for the problem I&#x27;m working on today. These things can churn out feature after feature, but is the game actually fun to play? It works on paper. It&#x27;s not fun. The game sucks. Or at least it&#x27;s starting to suck less.</p>
+    <p>The models will guess at what might be fun, like how fast a jet ski should turn or what the combo timing should be when you&#x27;re button mashing. That&#x27;s the kind of thing that requires human judgment and taste.</p>
+    <p>To make the best use of that hour I have, I want the Pod to give me in-game sliders alongside the features it builds. If I want to tweak the jet ski handling, I&#x27;ve got the constants that would&#x27;ve otherwise been baked into the code right there in the menu. Instead of asking the AI night after night to turn this value up or that one down, I can dial it in while I&#x27;m playing. Then I export the settings as a QR code, send a screenshot to the Pod, and say, &quot;These values go.&quot;</p>
+    <h2 id="what-i-m-doing-next">What I&#x27;m doing next</h2>
+    <p><a href="https://youtu.be/9pgdE5s-JX4?t=1651">Watch from 27:31</a></p>
+    <p>That catches you up on what I&#x27;ve been up to for the past year. You can expect more vlogs of me walking around doing sprint planning. I&#x27;ll show how I do retros with the agents so the Pod can keep improving how it works. I&#x27;ll probably do some more hands-on videos showing the process, too.</p>
+    <p>I&#x27;m hoping to eventually get SeaCat onto Steam. I&#x27;ll probably charge like a dollar. It&#x27;s totally AI-generated, but, you know, I put some work into it.</p>
+    <p>If you&#x27;re interested in playing the game or getting your hands on Catbox for your own project, feel free to reach out. I would love to open-source Catbox. If you want to play the game, I can send you an invite on Steam. If you want to use Catbox, I&#x27;d be happy to give you access to the repository.</p>
+    <p>Thanks so much for watching, and I&#x27;ll see you in the next one. Hopefully not in a year. Hopefully sooner.</p>
+  </article>
+
+  <nav class="post-nav">
+    <a href="what-does-reading-the-code-give-you.html" class="post-nav-link prev-post">
+      <span class="nav-dir">&lt; PREV</span>
+      <span class="nav-title">WHAT DOES READING THE CODE GIVE YOU?</span>
+    </a>
+
+  </nav>
+
+  <footer class="site-footer">
+    <p>RJ CORWIN &nbsp;&mdash;&nbsp; <a href="/">HOME</a> &nbsp;&mdash;&nbsp; <a href="/blog/">BLOG</a></p>
+  </footer>
+
+  <script>
+    (function () {
+      const s = document.createElement('div');
+      s.style.cssText = 'position:fixed;inset:0;pointer-events:none;z-index:0;';
+      for (let i = 0; i < 50; i++) {
+        const star = document.createElement('div');
+        const dur   = 2 + Math.random() * 5;
+        const delay = -(Math.random() * 6);
+        star.style.cssText = `
+          position:absolute;
+          left:${Math.random()*100}%; top:${Math.random()*100}%;
+          width:2px; height:2px; background:#fff;
+          animation:star-twinkle ${dur}s ease-in-out infinite ${delay}s;
+          --base-op:${(.08+Math.random()*.2).toFixed(2)};
+          --peak-op:${(.4+Math.random()*.4).toFixed(2)};
+        `;
+        s.appendChild(star);
+      }
+      document.body.prepend(s);
+    })();
+  </script>
+
+</body>
+</html>
