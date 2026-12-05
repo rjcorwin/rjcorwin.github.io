@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Three loops for an AI that plays SeaCat — RJ CORWIN</title>
-  <meta name="description" content="SeaCat runs the world, Jev picks the next move, and Claude decides what the cat is trying to do. Here’s how those three loops talk to each other.">
+  <meta name="description" content="I tune how two agents play SeaCat. Claude sets the goal, and Jev chooses what to do next. The point of the outer loop is to make itself unnecessary.">
   <link rel="canonical" href="https://rjcorwin.github.io/blog/three-loops-for-an-ai-that-plays-seacat.html">
   <link rel="stylesheet" href="../style.css">
   <style>
@@ -44,33 +44,36 @@
   <div class="post-divider"></div>
   <article class="post-body">
     <p>In the middle of a SeaCat boss fight, the advice I gave Claude was pretty simple: stop walking into the slam. Stay far enough away to survive it, but close enough to land a water balloon.</p>
-    <p>I wasn’t telling the cat where to move on the next tick. I was changing what it was trying to do. Claude could rewrite that instruction while Jev kept playing and the boss kept trying to kill it. Those are three different jobs, and none of them run on the same clock.</p>
+    <p>I wasn’t telling the cat where to move on the next tick. I was changing what it was trying to do. Claude could rewrite the goal while Jev kept playing. But if I have to say “stop walking into the slam” in every fight, I haven’t actually fixed anything. The point of my loop is to improve the other two until they don’t need me in the middle of a run.</p>
     <iframe title="Jev and Claude Sonnet 5 team up to play SeaCat" src="https://www.youtube-nocookie.com/embed/-cdCH4YhqcA" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="display:block;width:100%;height:auto;aspect-ratio:16/9;border:0;margin-bottom:16px"></iframe>
     <p><a href="https://youtu.be/-cdCH4YhqcA">Watch the original livestream on YouTube</a>.</p>
 
     <h2 id="three-loops">Three loops, three jobs</h2>
     <figure class="loop-figure" aria-labelledby="loops-caption">
       <div class="loop-diagram">
-        <div class="loop-box" style="--accent:#d6aaff"><strong>3 · Claude: steer the plan</strong><br>Read current state and recent trouble → keep or rewrite the intent → wait.</div>
-        <p class="loop-arrow">↓ Standing intent &nbsp; · &nbsp; ↑ Phase changes, repeated uncertainty, lack of progress</p>
-        <div class="loop-box" style="--accent:#74e6ff"><strong>2 · Jev: pick the next move</strong><br>Read the text view and intent → pick one option → the adapter sends a game command.</div>
-        <p class="loop-arrow">↓ Game command &nbsp; · &nbsp; ↑ ASCII map, status and results</p>
-        <div class="loop-box" style="--accent:#f8d681"><strong>1 · SeaCat: run the world</strong><br>Resolve movement, collisions, attacks and campaign phases. Keep ticking.</div>
+        <div class="loop-box" style="--accent:#f8d681"><strong>3 · Outer: improve the other loops</strong><br>Watch the run → decide whether the goal, observation or action menu was the problem → change the setup → watch again.</div>
+        <p class="loop-arrow">↓ Better rules, runbook, observations or available actions &nbsp; · &nbsp; ↑ What happened in play</p>
+        <div class="loop-box" style="--accent:#d6aaff"><strong>2 · Middle: Claude decides the goal</strong><br>Read current state and recent trouble → keep or rewrite the intent → wait.</div>
+        <p class="loop-arrow">↓ Standing goal and constraints &nbsp; · &nbsp; ↑ Phase changes, repeated uncertainty, lack of progress</p>
+        <div class="loop-box" style="--accent:#74e6ff"><strong>1 · Inner: Jev decides the next action</strong><br>Read the goal and current world state → pick one option → the adapter sends a game command.</div>
+        <p class="loop-arrow">↓ Action &nbsp; · &nbsp; ↑ ASCII map, status and outcomes</p>
+        <div class="loop-box" style="--accent:#b3bdd5"><strong>SeaCat: the world they play in</strong><br>Resolve movement, collisions, attacks and campaign phases. Keep ticking.</div>
       </div>
-      <figcaption id="loops-caption">The three software loops. I’m outside them, watching the game, giving Claude feedback and changing the experiment when it’s not playing the way I want.</figcaption>
+      <figcaption id="loops-caption">The three loops are improvement, goal-setting, and action selection. SeaCat supplies state and resolves actions; it’s not a fourth decision-maker.</figcaption>
     </figure>
-    <p><strong>The game loop</strong> is still just the game. The boss winds up, ships keep moving, balloons land or miss. SeaCat is the authority on what happened. The game doesn’t stop while a model thinks, and saying “throw” doesn’t make the balloon hit.</p>
-    <p><strong>The decision loop</strong> is outside the game. A Python process reads the ASCII client, puts together a text view, and gives <a href="https://www.typesafeai.org/jev">Jev</a> one multiple-choice question. The menu depends on whether the cat is on foot or at the helm. Jev picks an option, and the adapter translates it into a game command. The target was a look about every half second. That’s fast compared with a conversation, not fast compared with an action game.</p>
-    <p><strong>The planning loop</strong> is Claude Sonnet 5. Claude reads the game and maintains a short standing intent: the goal, why it matters, what Jev can do along the way, and when the goal stops applying. The process pings Claude when the phase changes or when it sees a pattern like repeated uncertainty or getting stuck. There’s also a 45-second quiet check-in in the preserved harness. A ping is a reason to look again, not reliable news about where the cat is now.</p>
+    <p><strong>The outer loop</strong> is where I watch for a failure worth fixing. Was Claude pursuing the wrong goal? Did Jev lack a detail or an action it needed? The boss fight in the video has a bit of both: fight from outside the slam becomes a standing rule for Claude, and “step away from the boss” gives Jev a way to act on that rule. If I keep repeating the same correction, the outer loop hasn’t done its job. I want to be able to watch without having to coach every encounter.</p>
+    <p><strong>The middle loop</strong> is Claude Sonnet 5. Claude reads the game and chooses what the cat should try next. It writes a short standing intent: the goal, why it matters, what Jev can do along the way, and when the goal stops applying. The process pings Claude when the phase changes or when it sees a pattern like repeated uncertainty or getting stuck. There’s also a 45-second quiet check-in in the preserved harness. A ping is a reason to read current state, not reliable news about where the cat is now.</p>
+    <p><strong>The inner loop</strong> runs outside the game. A Python process reads the ASCII client, puts together a text view, and gives <a href="https://www.typesafeai.org/jev">Jev</a> one multiple-choice question. The menu depends on whether the cat is on foot or at the helm. Jev picks an action based on the goal and what’s happening now. The adapter sends it to SeaCat. The target was a look about every half second. That’s fast compared with a conversation, not fast compared with an action game.</p>
+    <p>SeaCat keeps moving while all of this happens. A boss can wind up while a request is in flight, and saying “throw” doesn’t make the balloon hit. The game is the authority on what happened.</p>
 
     <figure class="loop-figure" aria-labelledby="timing-caption">
-      <svg class="loop-chart" viewBox="0 0 640 257" role="img" aria-labelledby="timing-title timing-desc" xmlns="http://www.w3.org/2000/svg">
-        <title id="timing-title">The world and Jev continue while Claude waits</title>
-        <desc id="timing-desc">An illustrative ten-second window. SeaCat keeps running continuously. Jev starts looks about every half second if calls keep up. In this example a phase change wakes Claude, which checks the current state and writes a new intent later. The chart is not a recorded trace.</desc>
+      <svg class="loop-chart" viewBox="0 0 640 308" role="img" aria-labelledby="timing-title timing-desc" xmlns="http://www.w3.org/2000/svg">
+        <title id="timing-title">The outer loop isn’t on the play clock</title>
+        <desc id="timing-desc">An illustrative ten-second window. SeaCat keeps running continuously. Jev starts looks about every half second if calls keep up. In this example a phase change wakes Claude, which checks the current state and writes a new intent later. The outer loop observes this window and tunes the setup between observations or runs, not on a fixed timer. The chart is not a recorded trace.</desc>
         <defs><pattern id="look-cadence" patternUnits="userSpaceOnUse" width="21" height="24"><circle cx="3" cy="12" r="2.8" fill="#74e6ff"/></pattern></defs>
-        <rect width="640" height="257" fill="#141829"/>
+        <rect width="640" height="308" fill="#141829"/>
         <g font-family="system-ui,sans-serif" font-size="20" fill="#eef2ff">
-          <text x="18" y="58">SeaCat</text><text x="18" y="109">Jev</text><text x="18" y="164">Claude</text>
+          <text x="18" y="58">SeaCat</text><text x="18" y="109">Jev</text><text x="18" y="164">Claude</text><text x="18" y="222">Outer</text>
         </g>
         <path d="M160 52H580" stroke="#f8d681" stroke-width="5" stroke-linecap="round"/>
         <rect x="157" y="92" width="427" height="24" fill="url(#look-cadence)"/>
@@ -80,12 +83,13 @@
         <g font-family="system-ui,sans-serif" font-size="16" fill="#d6aaff">
           <text x="318" y="185" text-anchor="end">phase change</text><text x="440" y="185">new intent</text>
         </g>
-        <path d="M160 212H580 M160 207v10 M370 207v10 M580 207v10" stroke="#8d98b5"/>
+        <path d="M160 215H580" stroke="#777f9d" stroke-width="2" stroke-dasharray="5 5"/><text x="370" y="220" fill="#f8d681" font-family="system-ui,sans-serif" font-size="16" text-anchor="middle" style="paint-order:stroke;stroke:#141829;stroke-width:9">watch, then tune as needed</text>
+        <path d="M160 260H580 M160 255v10 M370 255v10 M580 255v10" stroke="#8d98b5"/>
         <g font-family="system-ui,sans-serif" font-size="16" fill="#eef2ff" text-anchor="middle">
-          <text x="160" y="238">0 s</text><text x="370" y="238">5 s</text><text x="580" y="238">10 s</text>
+          <text x="160" y="286">0 s</text><text x="370" y="286">5 s</text><text x="580" y="286">10 s</text>
         </g>
       </svg>
-      <figcaption id="timing-caption">Illustrative ten seconds, not a performance trace. The dots are Jev’s target cadence, not guaranteed response times. The phase change is an example of what can wake Claude before the quiet check-in.</figcaption>
+      <figcaption id="timing-caption">Illustrative ten seconds, not a performance trace. The dots are Jev’s target cadence, not guaranteed response times. A phase change can wake Claude early. The outer loop has no fixed cadence; the goal is to intervene less as the other two improve.</figcaption>
     </figure>
 
     <h2 id="what-jev-sees">What Jev actually gets</h2>
@@ -125,9 +129,9 @@ LEGEND: @ you; B boss; ~ water
 
     <h2 id="where-it-breaks">Where the split breaks</h2>
     <p>The useful failure wasn’t that Jev took a bad step. In one recorded attempt, the island boss triggered and most of the fight happened before Claude’s next update. Jev was acting under the old sailing intent the whole time. The fast loop was doing its job; it was doing the wrong job quickly.</p>
-    <p>That’s the trade-off in letting the loops run independently. A phase-change ping helps, but it doesn’t instantly replace stale intent. If I were hardening this, that’s where I’d start: make it explicit what happens to the old plan when the game changes phase, and show that handoff in the log. Otherwise it’s too easy to look at the cat running into a boss and blame the wrong model.</p>
+    <p>That’s the trade-off in letting the loops run independently. A phase-change ping helps, but it doesn’t instantly replace stale intent. That gives the outer loop something specific to improve: make it explicit what happens to the old plan when the game changes phase, and show that handoff in the log. This is a next step, not something the prototype had already solved. Otherwise it’s too easy to look at the cat running into a boss and blame the wrong model.</p>
     <p>There’s a second caveat: the action menu wasn’t a raw controller. A “step” in the prototype was translated into a short movement order that SeaCat could path for you. And the harness used text replies and later observations to infer some outcomes. It’s still the model making the local decision, but precisely what the adapter handles matters when you’re judging how well the model played.</p>
-    <p>The question I wanted to answer wasn’t “can a language model beat the level?” It was whether I could tell a teammate <em>what</em> I wanted without telling it where to put its feet. The game, Jev and Claude each owning a different part of that problem made it a lot easier to see what worked and what didn’t.</p>
+    <p>The question I wanted to answer wasn’t “can a language model beat the level?” It was whether I could tell a teammate <em>what</em> I wanted without telling it where to put its feet. The real test is whether I can stop coaching: Claude changes goals when the world calls for it, Jev handles the moment-to-moment choices, and the next run needs fewer corrections than the last.</p>
     <p>For the bigger picture, see <a href="from-one-claude-code-session-to-a-team-of-agents.html">how I went from one Claude Code session to a team of agents</a>, or jump to <a href="https://youtu.be/9pgdE5s-JX4?t=1270">the Catbox and JEV section of that talk</a>.</p>
   </article>
   </main>
