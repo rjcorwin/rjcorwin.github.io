@@ -43,8 +43,11 @@
   </div>
   <div class="post-divider"></div>
   <article class="post-body">
-    <p>In the middle of a SeaCat boss fight, the advice I gave Claude was pretty simple: stop walking into the slam. Stay far enough away to survive it, but close enough to land a water balloon.</p>
-    <p>I wasn’t telling the cat where to move on the next tick. I was changing what it was trying to do. Claude could rewrite the goal while Jev kept playing. But if I have to say “stop walking into the slam” in every fight, I haven’t actually fixed anything. The point of my loop is to improve the other two until they don’t need me in the middle of a run.</p>
+    <p>The cat kept walking into the boss’s slam. I could tell it to back up, but I didn’t want to spend the whole fight telling a cat where to stand.</p>
+    <p>The cat was playing SeaCat, a game I’m building. Dodging a slam and deciding how to fight the boss are different jobs. The dodge needs an answer now. The strategy can take longer, but it needs more reasoning. So I put a fast model in charge of the moves and a bigger, slower one in charge of the goal.</p>
+    <p>Think of Jev, the model controlling the cat, as looking at a dashboard. There’s a map made out of text, a goal written at the top, and a menu of moves. It looks at what’s on that dashboard and picks what to do next, aiming for about two looks a second. That’s the inner loop.</p>
+    <p>Claude is the bigger, slower model. It checks in less often, looks at how the game is going, and decides what the cat should be trying to do. When Claude changes its mind, it rewrites the goal at the top of Jev’s dashboard. Jev doesn’t stop and wait for instructions. It just sees the new goal the next time it looks. That’s the middle loop.</p>
+    <p>The outer loop was me. If the cat kept making the same mistake, I’d look at what Claude had written and what Jev could see or do, then change whichever part was letting it down. The idea was to improve those two loops until I could sit back and watch. Which brings us back to the cat walking into that slam.</p>
     <iframe title="Jev and Claude Sonnet 5 team up to play SeaCat" src="https://www.youtube-nocookie.com/embed/-cdCH4YhqcA" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="display:block;width:100%;height:auto;aspect-ratio:16/9;border:0;margin-bottom:16px"></iframe>
     <p><a href="https://youtu.be/-cdCH4YhqcA">Watch the original livestream on YouTube</a>.</p>
 
