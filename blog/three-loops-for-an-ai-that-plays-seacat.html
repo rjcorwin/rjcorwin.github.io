@@ -130,20 +130,21 @@ LEGEND: @ you; B boss; ~ water
     <p>At 210 units with a clean shot, <code>throw</code> fits the job. If the next look shows the boss on top of the cat, stepping away makes more sense. The model returns the name of a choice, not a paragraph or a program. The adapter executes it, and another look can show whether the boss actually lost HP. An accepted command and a landed hit are different facts.</p>
     <h2 id="shoreline">How we stopped sailing into the shore</h2>
     <p>The dashboard gives me three places to improve Jev: <strong>the goal, the rules, and the data</strong>. If it’s pursuing the wrong goal, I coach Claude on what to write at the top of the dashboard. If the goal is fine but Jev is making a bad call, I can change what the harness shows it. Code can print a standing rule and calculate a distance the same way on every look. Neither requires another model call.</p>
-    <p>The ship kept running into the shoreline. Jev could see land on the text map, but that didn’t tell it how much room it needed to start a turn. We kept the destination and added two things: a rule to stay at least 15 tiles off shore, and a live reading of how far away the shore was. Here’s the difference on the dashboard, with the map shortened and the numbers illustrative:</p>
+    <p>The ship kept running into the shoreline. Jev could see land on the text map, but that didn’t tell it how much room it needed to start a turn. We kept the destination and added two things: a rule to stay at least 15 tiles off shore, and a live reading of how far away the shore was. I ran the actual Jev client’s formatter against one test map. The after excerpt is what the code emitted; the before excerpt shows the same setup without the shoreline additions. Neither is a log from the livestream.</p>
     <figure class="loop-figure" aria-labelledby="shore-before">
       <figcaption id="shore-before"><strong>Before: a destination and a map</strong></figcaption>
-      <pre class="loop-code"><code>GOAL: Follow the chain to the next anchor.
-MAP:  ~~~~~@~~~~~...   (@ is your position; ... is land)</code></pre>
+      <pre class="loop-code"><code>INTENT from Claude: goal: sail to the next chain anchor (600,800)
+715|~~~~~~~~~~~~~~~~~~~~~~~~~@~~~~~~~~~~~~~~~~~,,,,,,,,,,,,,,,,,|</code></pre>
     </figure>
     <figure class="loop-figure" aria-labelledby="shore-after">
       <figcaption id="shore-after"><strong>After: same goal, plus the rule and the reading</strong></figcaption>
-      <pre class="loop-code"><code>GOAL: Follow the chain to the next anchor.
-MAP:  ~~~~~@~~~~~...   (@ is your position; ... is land)
-RULE: Keep at least 15 tiles of water between the ship and shore.
-DATA: Nearest shore is 18 tiles to starboard.</code></pre>
+      <pre class="loop-code"><code>INTENT from Claude: goal: sail to the next chain anchor (600,800)
+CLEAR WATER by heading (tiles of water before land, hull width): straight ahead 12 · 15° to starboard 12 · 45° to starboard 17 · 15° to port 12 · 45° to port 17. The most water is 45° to starboard (17 tiles); the option that turns that way is hard starboard, and a rudder that alternates sides makes no net turn. The rule is 15 tiles of water off every shore.
+WARNING: only 12 tiles of water ahead on this heading — inside the 15-tile rule; the hull is 11 tiles long and a turn takes seconds to bite, so the turn that keeps clearance is this second's, toward the heading with the most water above.
+SHORE: the nearest land is 18 tiles toward the up-right of the frame. Keep 15 tiles of water off every shore: the hull is 11 tiles long, a turn takes seconds to bite, and a beached ship can take minutes to free.
+715|~~~~~~~~~~~~~~~~~~~~~~~~~@·············~~~~!,,,,,,,,,,,,,,,,|</code></pre>
     </figure>
-    <p>Now Jev has a reason to turn before the ship hits land: it can compare 18 tiles with the 15-tile rule and see the margin getting smaller. The harness measures the distance and presents the rule; it doesn’t secretly steer the ship or enforce the rule. Jev can still choose to turn to port, slow down, or keep going. The improvement was giving it a way to tell <em>when</em> to turn without waiting for me or Claude to point out the shore.</p>
+    <p>Now Jev has a reason to turn before the ship hits land: the nearest land is 18 tiles away, but there are only 12 tiles of clear water straight ahead when the code accounts for the hull. The dashboard flags that as inside the 15-tile rule. The harness measures the distance and presents the rule; it doesn’t secretly steer the ship or enforce the rule. Jev can still choose to turn, slow down, or keep going. The improvement was giving it a way to tell <em>when</em> to turn without waiting for me or Claude to point out the shore.</p>
 
     <h2 id="where-it-breaks">Where the split breaks</h2>
     <p>The useful failure wasn’t that Jev took a bad step. In one recorded attempt, the island boss triggered and most of the fight happened before Claude’s next update. Jev was acting under the old sailing intent the whole time. The fast loop was doing its job; it was doing the wrong job quickly.</p>
